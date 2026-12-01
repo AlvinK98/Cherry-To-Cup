@@ -126,6 +126,9 @@
     .filter-btn { display:flex; align-items:center; gap:.5rem; padding:.375rem .875rem; background:#fff78f; color:#000; border:2px solid #000; font-weight:700; font-size:13px; line-height:1.5; cursor:pointer; transition:filter .15s ease; }
     .filter-btn:hover { filter:brightness(.93); }
     .is-discontinued { color:#d00000 !important; }
+    .is-na { color:#ff4d4d !important; }
+    .eq-ico { height:22px; width:auto; display:block; }
+    .eq-tab.bg-black .eq-ico { filter:invert(1); }
     /* ===== Back to top ===== */
     #to-top { position:fixed; right:16px; bottom:16px; z-index:45; width:46px; height:46px; display:none; align-items:center; justify-content:center; background:#fff78f; color:#000; border:2px solid #000; font-size:20px; font-weight:700; line-height:1; cursor:pointer; padding:0; }
     #to-top.show { display:flex; }
@@ -624,8 +627,8 @@
           <p class="text-sm text-espresso-700">Gear up and geek out! Browse drippers from Hario, Timemore, UFO, Origami and Solo, then find the right click on your grinder for every brew, from Turkish to cold brew. New grinder? Convert your old setting and keep your recipe on track.</p>
         </div>
         <div class="flex gap-2 shrink-0">
-          <button id="eq-tab-drippers" type="button" onclick="switchEquip('drippers')" class="px-5 py-2 text-sm font-bold border-2 border-black bg-black text-white">Drippers</button>
-          <button id="eq-tab-grinders" type="button" onclick="switchEquip('grinders')" class="px-5 py-2 text-sm font-bold border-2 border-black bg-white text-black">Grinders</button>
+          <button id="eq-tab-drippers" type="button" onclick="switchEquip('drippers')" class="eq-tab flex items-center gap-2 px-5 py-2 text-sm font-bold border-2 border-black bg-black text-white"><img class="eq-ico" alt="" aria-hidden="true" src="data:image/png;base64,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" /><span>Drippers</span></button>
+          <button id="eq-tab-grinders" type="button" onclick="switchEquip('grinders')" class="eq-tab flex items-center gap-2 px-5 py-2 text-sm font-bold border-2 border-black bg-white text-black"><img class="eq-ico" alt="" aria-hidden="true" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAsCAYAAACdQGM6AAAD2UlEQVR42r2YW4hVVRjHf2vPnjF1AkctjASFwcBJAkcdJjWjHgLxwUcDBUFBUKlMqLwgCCJFQnlF8UnoAkIg4pv1okgiOilhybxEiQZBjQOO2jjn7O3Lf8nnmn32ZTwzCxb7nLXX+m7r//3XtzZMTHPqXwGDQB+wcCIUt+i5GkiBmp590QR5DTBPzxEpf20iPI9kwFzgrjxPgH3PG864ZG/Tmi55fRC9GGurj2HN71p3G3DxGPcwAjYbxLoSa1KgVRF7AUjdGEJdB7qVLveBhznK04z/t4ENwG95IMlLm6UCzlslPa+kJCnY52F5kTTwsAzhjLI4ksCPgS3AJDPHGUVTgOliqyGtS4PwDgMngQNmz58x1GWAoh34F+gHrisj6mZhqv//K4WiQLATkfQIkDNkpMuLkDekVd589pzkslMGTm6Ei0Zh/wV4AKyQMUlFHNWAi8A0YEGR1775vN+hybO1sKVCKjrgVRm8N5Bb6hCYKc9/MIujEh57JacV8lkFWdUwlzfK+90l+NxGxkdtSyCvobKw+4PggASdBjoLjJ4LfKf5hzTWZoyzvTQzrQWOCHjngavAfwZAM4DFwHsa2wacKrvH24BeASQL/YPAfEOlee1n4KZQnmSwZgxcAo4CzomJ2koeoUmDlPEnXZmsGFQ2PIyBRyYPQ4p0gXBXcII9zmC7kNMfefTHotJOEUPM+DUvf0BGOk8Iq4ATwHaxW0sBq3kySQwrJg1yvw68ARwGPgTOAH/bSa8rTL3j5HW35Hfb3PfM1a7BdpOL9QaejABvA5uAl1SXHdcpGAe48XKs/FFst0SL3s1hJT+2X3PvGZAOSUZIpX7Ncs1bbsejCpRbB/YAu0ShO7TPnwB3gG8qHEClPfe/F2rOl/o/APyo3+/rXU+wpimeA3yhtPwU+ADoAD6SoMsSvqhKQRmVoN868LK4+5jG1wO/mkvAkOa2N6N6Dd97MJ2Tki7ggvFwmjz/p5nKvfA5ev4FvKi67A9Dob169hWU3pWU2xPJ52+H8dJXrluBP4FbhvkKWxGXe4X9EtopknGiyARYA7wpHPhjs9aMVPMn0WSRylnga6UZOuMTFRkuI5K5qVYlz9cZRusXqaTAFd1eKiuPAmC5jJ5o8rcqqW4ArwArgc+BdxQJZwCY1Uflf2xy2Vcracae+fffq083oc+7XNaC9XVrQGwufug5JbifZXH8feGgNae08vNrgfynFZPTxWCF8Wa45JeGslfjVLfdDtVvPwk/CbpZ2O9j49W9/AFgqg/7iCyLMorIZn6L8+B+bPf8MrAsBMM4tEQYuaZouycq4yAxFv11dgAAAABJRU5ErkJggg==" /><span>Grinders</span></button>
         </div>
       </div>
 
@@ -3294,7 +3297,7 @@ function switchEquip(which) {
   ["drippers", "grinders"].forEach(k => {
     document.getElementById("eq-" + k).classList.toggle("hidden", k !== which);
     const b = document.getElementById("eq-tab-" + k);
-    b.className = "px-5 py-2 text-sm font-bold border-2 border-black " + (k === which ? "bg-black text-white" : "bg-white text-black");
+    b.className = "eq-tab flex items-center gap-2 px-5 py-2 text-sm font-bold border-2 border-black " + (k === which ? "bg-black text-white" : "bg-white text-black");
   });
 }
 
@@ -3323,7 +3326,7 @@ function dxRender() {
 
 // ---- Grinders ----
 function gxFillSelects() {
-  const CG = GX.filter(g => !g.nodata);
+  const CG = GX;
   const html = Array.from(new Set(CG.map(g => g.brand))).map(b => `<optgroup label="${escapeHtml(b)}">` + CG.filter(g => g.brand === b).map(g => `<option value="${g.id}">${escapeHtml(b + " " + g.name)}</option>`).join("") + `</optgroup>`).join("");
   ["conv-from", "conv-to"].forEach(id => { document.getElementById(id).innerHTML = html; });
   document.getElementById("conv-from").value = gxFind("Comandante", "C40 MK4");
@@ -3332,6 +3335,13 @@ function gxFillSelects() {
 function gxConvert() {
   const a = GX[+document.getElementById("conv-from").value], b = GX[+document.getElementById("conv-to").value];
   const out = document.getElementById("conv-out"), um = document.getElementById("conv-um");
+  out.classList.remove("is-na");
+  if (a.nodata || b.nodata) {
+    out.textContent = "N/A"; out.classList.add("is-na"); out.dataset.val = "";
+    document.getElementById("conv-hint").textContent = a.nodata ? "Grind settings for this model are not available yet." : gxHint(a.t);
+    um.textContent = b.nodata ? "Grind settings for this model are not available yet." : "";
+    return;
+  }
   document.getElementById("conv-hint").textContent = gxHint(a.t);
   const s = gxParse(a.t, document.getElementById("conv-set").value);
   if (isNaN(s)) { out.textContent = "—"; um.textContent = "Enter a valid setting. " + gxHint(a.t); out.dataset.val = ""; return; }
@@ -3372,9 +3382,11 @@ function gxToggleFilters(force) {
 function gxClearFilters() {
   ["gf-um-min","gf-um-max","gf-burr-min","gf-burr-max","gf-hop-min","gf-hop-max"].forEach(id => { document.getElementById(id).value = ""; });
   ["gf-adj","gf-best","gf-fold","gf-type","gf-status"].forEach(id => { document.getElementById(id).value = ""; });
+  document.getElementById("gx-search").value = "";
+  gxBrand = "";
   gxRender();
 }
-function gxSetBrand(b) { gxBrand = b; gxRender(); }
+function gxSetBrand(b) { gxBrand = b && gxBrand === b ? "" : b; gxRender(); }
 function gxRender() {
   eqPills("gx-pills", Array.from(new Set(GX.map(g => g.brand))), gxBrand, "gxSetBrand");
   const q = document.getElementById("gx-search").value.trim().toLowerCase();
